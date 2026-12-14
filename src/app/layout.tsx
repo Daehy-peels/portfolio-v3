@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { VisitorTracker } from "@/components/VisitorTracker";
 import { SITE_URL, profile } from "@/data/portfolio";
 import "./globals.css";
 
@@ -95,6 +96,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         {children}
+        <VisitorTracker />
       </body>
     </html>
   );
