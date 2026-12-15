@@ -2,16 +2,39 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import {
+  IGNORE_STORAGE_KEY,
+  isBotUserAgent,
+  isTrackingIgnored,
+  sendTrackPayload,
+} from "@/lib/track";
 
 const STORAGE_PREFIX = "visitor-track:";
 // Skip repeat alerts for the same path within this window (Strict Mode, re-mounts).
 const COOLDOWN_MS = 60_000;
+
+function syncIgnoreFlag() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const value = params.get("ignore");
+    if (value === "true") {
+      window.localStorage.setItem(IGNORE_STORAGE_KEY, "1");
+    } else if (value === "false") {
+      window.localStorage.removeItem(IGNORE_STORAGE_KEY);
+    }
+  } catch {
+    // localStorage can be unavailable (private mode); ignore the flag.
+  }
+}
 
 export function VisitorTracker() {
   const pathname = usePathname();
 
   useEffect(() => {
     if (!pathname) return;
+
+    syncIgnoreFlag();
+    if (isTrackingIgnored() || isBotUserAgent()) return;
 
     const now = Date.now();
     const storageKey = `${STORAGE_PREFIX}${pathname}`;
@@ -24,34 +47,11 @@ export function VisitorTracker() {
       // sessionStorage can be unavailable (private mode); send without the guard.
     }
 
-    if (/bot|crawl|spider|headless|preview/i.test(navigator.userAgent)) return;
-
-    const body = JSON.stringify({
+    sendTrackPayload({
       path: `${pathname}${window.location.search}`,
       referrer: document.referrer || "",
       title: document.title || "",
       eventType: "pageview",
-    });
-
-    const sent = (() => {
-      try {
-        if (typeof navigator.sendBeacon !== "function") return false;
-        const blob = new Blob([body], { type: "application/json" });
-        return navigator.sendBeacon("/api/track", blob);
-      } catch {
-        return false;
-      }
-    })();
-
-    if (sent) return;
-
-    void fetch("/api/track", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body,
-      keepalive: true,
-    }).catch(() => {
-      // Tracking must never break the page.
     });
   }, [pathname]);
 

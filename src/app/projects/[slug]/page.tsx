@@ -14,6 +14,7 @@ import { Footer } from "@/components/layout/Footer";
 import { CaseStudyStage } from "@/components/sections/CaseStudyStage";
 import { Reveal } from "@/components/ui/Reveal";
 import { StatusIndicator } from "@/components/ui/StatusIndicator";
+import { TrackedLink } from "@/components/TrackedLink";
 import { getAdjacentProject, getProject, projects, statusMeta } from "@/data/projects";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types/portfolio";
@@ -230,16 +231,17 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                   </p>
                   <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
                     {project.githubUrl ? (
-                      <a
+                      <TrackedLink
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
+                        trackLabel={`Case study: ${project.name} repository`}
                         className="inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors hover:text-accent"
                       >
                         <Github className="size-4" aria-hidden="true" />
                         View repository
                         <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                      </a>
+                      </TrackedLink>
                     ) : (
                       <span className="font-mono text-[10px] tracking-[0.08em] text-muted uppercase">
                         {project.status === "concept"

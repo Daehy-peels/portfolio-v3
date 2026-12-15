@@ -5,6 +5,7 @@ import { CopyEmail } from "@/components/ui/CopyEmail";
 import { MagneticLink } from "@/components/ui/MagneticButton";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { TrackedLink } from "@/components/TrackedLink";
 import { YangonClock } from "@/components/layout/YangonClock";
 import { profile } from "@/data/portfolio";
 import { isValidEmail } from "@/lib/utils";
@@ -25,7 +26,11 @@ export function Contact() {
           title={<span id="contact-heading">Let&rsquo;s build something reliable together.</span>}
           description="I am looking for a first role where I can contribute, learn from experienced engineers, and take ownership of real product work. Whether it is a job opportunity, a collaboration, or a technical conversation — I would like to hear from you."
           action={
-            <MagneticLink href={profile.links.github} variant="secondary">
+            <MagneticLink
+              href={profile.links.github}
+              variant="secondary"
+              trackLabel="Contact: GitHub profile"
+            >
               <Github className="size-4" aria-hidden="true" />
               GitHub profile
               <ArrowUpRight className="size-3.5" aria-hidden="true" />
@@ -41,10 +46,11 @@ export function Contact() {
               </span>
 
               <div className="mt-5 divide-y divide-line border-y border-line">
-                <a
+                <TrackedLink
                   href={profile.links.github}
                   target="_blank"
                   rel="noreferrer noopener"
+                  trackLabel="Contact: GitHub"
                   className="group flex items-center gap-3 py-4 transition-colors hover:text-accent"
                 >
                   <Github className="size-4 text-muted transition-colors group-hover:text-accent" aria-hidden="true" />
@@ -55,7 +61,7 @@ export function Contact() {
                     </span>
                   </span>
                   <ArrowUpRight className="size-4 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" aria-hidden="true" />
-                </a>
+                </TrackedLink>
 
                 {hasEmail ? (
                   <a
@@ -84,10 +90,11 @@ export function Contact() {
                 )}
 
                 {profile.links.linkedin ? (
-                  <a
+                  <TrackedLink
                     href={profile.links.linkedin}
                     target="_blank"
                     rel="noreferrer noopener"
+                    trackLabel="Contact: LinkedIn"
                     className="group flex items-center gap-3 py-4 transition-colors hover:text-accent"
                   >
                     <Linkedin className="size-4 text-muted transition-colors group-hover:text-accent" aria-hidden="true" />
@@ -98,7 +105,7 @@ export function Contact() {
                       </span>
                     </span>
                     <ArrowUpRight className="size-4 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" aria-hidden="true" />
-                  </a>
+                  </TrackedLink>
                 ) : null}
               </div>
 

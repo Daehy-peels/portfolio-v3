@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ButtonHTMLAttributes, PointerEvent, ReactNode } from "react";
 import { useRef } from "react";
 import { motion, useReducedMotion, useSpring } from "motion/react";
+import { trackClick } from "@/lib/track";
 import { cn, clamp } from "@/lib/utils";
 
 type Variant = "primary" | "secondary" | "ghost";
@@ -93,6 +94,7 @@ type MagneticLinkProps = {
   external?: boolean;
   ariaLabel?: string;
   magnetic?: boolean;
+  trackLabel?: string;
 };
 
 export function MagneticLink({
@@ -103,9 +105,13 @@ export function MagneticLink({
   external,
   ariaLabel,
   magnetic = true,
+  trackLabel,
 }: MagneticLinkProps) {
   const classes = cn(base, variants[variant], className);
   const isExternal = external ?? href.startsWith("http");
+  const handleClick = () => {
+    if (trackLabel) trackClick(trackLabel);
+  };
 
   const link = isExternal ? (
     <a
@@ -114,11 +120,12 @@ export function MagneticLink({
       rel="noopener noreferrer"
       aria-label={ariaLabel}
       className={classes}
+      onClick={handleClick}
     >
       {children}
     </a>
   ) : (
-    <Link href={href} aria-label={ariaLabel} className={classes}>
+    <Link href={href} aria-label={ariaLabel} className={classes} onClick={handleClick}>
       {children}
     </Link>
   );

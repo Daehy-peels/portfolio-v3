@@ -7,6 +7,7 @@ import { MagneticLink } from "@/components/ui/MagneticButton";
 import { Reveal } from "@/components/ui/Reveal";
 import { StackDiagram } from "@/components/ui/StackDiagram";
 import { StatusIndicator } from "@/components/ui/StatusIndicator";
+import { TrackedLink } from "@/components/TrackedLink";
 import { YangonClock } from "@/components/layout/YangonClock";
 import { profile } from "@/data/portfolio";
 import { isValidEmail } from "@/lib/utils";
@@ -92,6 +93,7 @@ export function Hero() {
                   href={profile.links.github}
                   variant="secondary"
                   external
+                  trackLabel="Hero: GitHub profile"
                   className="h-12 px-6"
                 >
                   <Github className="size-4" aria-hidden="true" />
@@ -100,27 +102,29 @@ export function Hero() {
               )}
 
               {emailConfigured ? (
-                <a
+                <TrackedLink
                   href={profile.links.github}
                   target="_blank"
                   rel="noopener noreferrer"
+                  trackLabel="Hero: GitHub profile"
                   className="inline-flex items-center gap-1.5 rounded-btn px-2 py-2 text-sm text-secondary transition-colors hover:text-foreground"
                 >
                   GitHub
                   <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </a>
+                </TrackedLink>
               ) : null}
 
               {emailConfigured ? (
-                <a
+                <TrackedLink
                   href={profile.links.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
+                  trackLabel="Hero: LinkedIn profile"
                   className="inline-flex items-center gap-1.5 rounded-btn px-2 py-2 text-sm text-secondary transition-colors hover:text-foreground"
                 >
                   LinkedIn
                   <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </a>
+                </TrackedLink>
               ) : null}
             </Reveal>
           </div>

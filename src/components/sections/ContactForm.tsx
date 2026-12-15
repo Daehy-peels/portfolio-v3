@@ -5,6 +5,7 @@ import type { FormEvent } from "react";
 import { ChevronDown, Send } from "lucide-react";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { inquiryTypes, profile, type InquiryType } from "@/data/portfolio";
+import { trackClick } from "@/lib/track";
 import { isValidEmail } from "@/lib/utils";
 
 type Field = "name" | "email" | "inquiry" | "message";
@@ -72,6 +73,7 @@ export function ContactForm() {
       values.message.trim(),
     ].join("\n");
 
+    trackClick(`Contact form: Send message (${values.inquiry})`);
     window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setStatus("opening");
   };

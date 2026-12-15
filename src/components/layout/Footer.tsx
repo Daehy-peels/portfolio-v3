@@ -2,6 +2,7 @@ import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { ArrowUpRight } from "lucide-react";
 import { Github, Linkedin } from "@/components/ui/icons";
+import { TrackedLink } from "@/components/TrackedLink";
 import { YangonClock } from "@/components/layout/YangonClock";
 import { navigationItems, profile } from "@/data/portfolio";
 
@@ -27,26 +28,28 @@ export async function Footer() {
               applications from Yangon.
             </p>
             <div className="mt-5 flex flex-col gap-2">
-              <a
+              <TrackedLink
                 href={profile.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
+                trackLabel="Footer: GitHub profile"
                 className="inline-flex items-center gap-2 text-sm text-secondary transition-colors hover:text-foreground"
               >
                 <Github className="size-4" aria-hidden="true" />
                 github.com/Daehy-peels
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </a>
-              <a
+              </TrackedLink>
+              <TrackedLink
                 href={profile.links.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
+                trackLabel="Footer: LinkedIn profile"
                 className="inline-flex items-center gap-2 text-sm text-secondary transition-colors hover:text-foreground"
               >
                 <Linkedin className="size-4" aria-hidden="true" />
                 LinkedIn profile
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </a>
+              </TrackedLink>
             </div>
           </div>
 

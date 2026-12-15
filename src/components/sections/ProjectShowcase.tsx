@@ -21,6 +21,7 @@ import { StageFrame } from "@/components/ui/StageFrame";
 import { StatusIndicator } from "@/components/ui/StatusIndicator";
 import { projects, statusMeta } from "@/data/projects";
 import { EASE } from "@/lib/motion";
+import { trackClick } from "@/lib/track";
 import type { Project } from "@/types/portfolio";
 import { cn } from "@/lib/utils";
 
@@ -154,6 +155,7 @@ function ProjectBlock({ project, layout }: ProjectBlockProps) {
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackClick(`Project showcase: ${project.name} repository`)}
             className="inline-flex items-center gap-1.5 text-sm text-secondary transition-colors hover:text-foreground"
             aria-label={`${project.name} repository on GitHub (opens in a new tab)`}
           >
@@ -227,6 +229,7 @@ function ProjectBlock({ project, layout }: ProjectBlockProps) {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackClick(`Project showcase: ${project.name} repository`)}
                 className="inline-flex items-center gap-1.5 text-sm text-secondary transition-colors hover:text-foreground"
                 aria-label={`${project.name} repository on GitHub (opens in a new tab)`}
               >

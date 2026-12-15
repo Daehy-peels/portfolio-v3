@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { Github } from "@/components/ui/icons";
 import { navigationItems, profile } from "@/data/portfolio";
 import { springSnappy } from "@/lib/motion";
+import { trackClick } from "@/lib/track";
 import { cn } from "@/lib/utils";
 
 export function FloatingDock({
@@ -80,6 +81,7 @@ export function FloatingDock({
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub profile (opens in a new tab)"
+          onClick={() => trackClick("Floating dock: GitHub profile")}
           className="rounded-full p-2 text-secondary transition-colors duration-200 hover:bg-white/[0.06] hover:text-foreground"
         >
           <Github className="size-4" aria-hidden="true" />

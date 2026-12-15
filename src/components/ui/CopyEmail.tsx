@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import { trackClick } from "@/lib/track";
 import { isValidEmail } from "@/lib/utils";
 
 type CopyEmailProps = {
@@ -28,6 +29,7 @@ export function CopyEmail({ email, className }: CopyEmailProps) {
   };
 
   const handleCopy = async () => {
+    trackClick("Copy email");
     try {
       if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(email);
